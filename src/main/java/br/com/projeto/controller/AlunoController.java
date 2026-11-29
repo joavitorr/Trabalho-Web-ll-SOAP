@@ -1,6 +1,6 @@
-package controller;
+package br.com.projeto.controller;
 
-import br.com.projeto.Aluno;
+import br.com.projeto.model.Aluno;
 
 import java.util.ArrayList;
 import java.util.List;
