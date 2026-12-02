@@ -9,9 +9,10 @@ import java.util.List;
 @WebService
 public interface CursoServe {
 
-    @WebMethod int cadastrarCurso(Curso curso);
-    @WebMethod int consultarCurso(int id);
-    @WebMethod int atualizarCurso(Curso curso);
+    @WebMethod String cadastrarCurso(Curso curso);
+    @WebMethod Curso consultarCurso(int id);
+    @WebMethod String atualizarCurso(Curso curso);
+    @WebMethod String excluirCurso(int id);
     @WebMethod List<Curso> listarCurso();
 
 

@@ -11,10 +11,10 @@ public class Curso {
 
     }
     public Curso(int id, String nome, int cargaHoraria, String descricao) {
-        this.id = id;
-        this.nome = nome;
-        this.cargaHoraria = cargaHoraria;
-        this.descricao = descricao;
+        setId(id);
+        setNome(nome);
+        setCargaHoraria(cargaHoraria);
+        setDescricao(descricao);
     }
 
     public int getId() {
@@ -34,7 +34,7 @@ public class Curso {
     }
 
     public void setNome(String nome) {
-        if (nome.equals(null) || nome.trim().isEmpty()) {
+        if (nome == null || nome.trim().isEmpty()) {
             throw new IllegalArgumentException("O nome não pode estar vazio");
         }
 
@@ -47,7 +47,7 @@ public class Curso {
 
     public void setCargaHoraria(int cargaHoraria) {
         if(cargaHoraria <= 0) {
-            throw new IllegalArgumentException("Carga horário não pode ser inferior a 0");
+            throw new IllegalArgumentException("Carga horária deve ser maior que zero");
         }
         this.cargaHoraria = cargaHoraria;
     }
@@ -57,7 +57,7 @@ public class Curso {
     }
 
     public void setDescricao(String descricao) {
-        if (descricao.equals(null)) {
+        if (descricao == null || descricao.trim().isEmpty()) {
             throw new IllegalArgumentException("A Descrição do curso não pode ficar vazia");
         }
         this.descricao = descricao;
