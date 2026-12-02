@@ -7,15 +7,15 @@ import jakarta.jws.WebService;
 import java.util.List;
 
 @WebService(endpointInterface = "br.com.projeto.service.CursoServer")
-public class CursoServerImpl implements CursoServe{
+public class CursoServerImpl implements CursoServer {
 
-    public final CursoController controller = new CursoController();
+    private final CursoController controller = new CursoController();
 
     public String cadastrarCurso(Curso curso) {
         return controller.cadastrarCurso(curso);
     }
 
-    public Curso consultarCurso(int id) {
+    public Curso consultarCursos(int id) {
         return controller.consultarCurso(id);
     }
 
@@ -27,7 +27,7 @@ public class CursoServerImpl implements CursoServe{
         return controller.excluirCurso(id);
     }
 
-    public List<Curso> listarCurso() {
+    public List<Curso> listarCursos() {
         return controller.listarCursos();
     }
 }

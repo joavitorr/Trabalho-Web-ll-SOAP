@@ -2,7 +2,6 @@ package br.com.projeto.controller;
 
 import br.com.projeto.model.Curso;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,7 +10,7 @@ public class CursoController {
     private static final List<Curso> cursos = new ArrayList<>();
 
     public String cadastrarCurso(Curso curso) {
-        if (cursos == null) {
+        if (curso == null) {
             return "Curso inválido";
         }
 
@@ -23,7 +22,7 @@ public class CursoController {
 
         cursos.add(curso);
 
-        return "Aluno cadastrado com sucesso!";
+        return "Curso cadastrado com sucesso!";
     }
 
     public Curso consultarCurso(int id) {
@@ -56,7 +55,9 @@ public class CursoController {
     }
 
     public String excluirCurso(int id) {
+
         for (Curso curso : cursos) {
+
             if (curso.getId() == id) {
                 cursos.remove(curso);
 

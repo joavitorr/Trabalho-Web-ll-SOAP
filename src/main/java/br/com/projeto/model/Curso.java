@@ -1,11 +1,16 @@
 package br.com.projeto.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Curso {
 
     private  int id;
     private String nome;
     private int cargaHoraria;
     private String descricao;
+
+    private List<Integer> alunosIds = new ArrayList<>();
 
     public Curso() {
 
@@ -61,5 +66,26 @@ public class Curso {
             throw new IllegalArgumentException("A Descrição do curso não pode ficar vazia");
         }
         this.descricao = descricao;
+    }
+
+    // Relacionamentos
+
+    public List<Integer> getAlunosIds() {
+        return  new ArrayList<>(alunosIds);
+    }
+
+    public void adicionarAluno(int alunoId) {
+        if (alunoId <= 0) {
+            throw new IllegalArgumentException("ID do curso inválido");
+        }
+
+        if (!alunosIds.contains(alunoId)) {
+            alunosIds.add(alunoId);
+        }
+
+    }
+
+    public void removerAluno(int alunoId) {
+        alunosIds.remove(Integer.valueOf(alunoId));
     }
 }

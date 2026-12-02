@@ -7,13 +7,13 @@ import jakarta.jws.WebService;
 import java.util.List;
 
 @WebService
-public interface CursoServe {
+public interface CursoServer {
 
     @WebMethod String cadastrarCurso(Curso curso);
-    @WebMethod Curso consultarCurso(int id);
+    @WebMethod Curso consultarCursos(int id);
     @WebMethod String atualizarCurso(Curso curso);
     @WebMethod String excluirCurso(int id);
-    @WebMethod List<Curso> listarCurso();
+    @WebMethod List<Curso> listarCursos();
 
 
 }

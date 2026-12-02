@@ -1,11 +1,16 @@
 package br.com.projeto.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Aluno {
 
     private int id;
     private String nome;
     private String email;
     private int idade;
+
+    private List<Integer> cursosIds = new ArrayList<>();
 
     public Aluno() {
     }
@@ -37,7 +42,7 @@ public class Aluno {
     }
 
     public void setNome(String nome) {
-        if (nome.equals(null) || nome.trim().isEmpty()) {
+        if (nome == null || nome.trim().isEmpty()) {
             throw new IllegalArgumentException(
                     "O nome não pode estar vazio."
             );
@@ -74,6 +79,26 @@ public class Aluno {
         }
 
         this.idade = idade;
+    }
+
+    // Relacionamento
+
+    public List<Integer> getCursosIds() {
+        return new ArrayList<>(cursosIds);
+    }
+
+    public void adicionarCurso(int cursoId) {
+        if (cursoId <= 0) {
+            throw new IllegalArgumentException("ID do curso inválido.");
+        }
+
+        if (!cursosIds.contains(cursoId)) {
+            cursosIds.add(cursoId);
+        }
+    }
+
+    public void removerCurso(int cursoId) {
+        cursosIds.remove(Integer.valueOf(cursoId));
     }
 }
 

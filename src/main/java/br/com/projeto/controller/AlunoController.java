@@ -11,7 +11,7 @@ public class AlunoController {
 
     public String cadastrarAluno(Aluno alunosCadastrado) {
 
-        if (alunos == null) {
+        if (alunosCadastrado == null) {
             return "Aluno inválido.";
         }
 
@@ -59,15 +59,9 @@ public class AlunoController {
 
     public String excluirAluno(int id) {
 
-        for (Aluno aluno : alunos) {
-
-            if (aluno.getId() == id) {
-
-                alunos.remove(aluno);
-
-                return "Aluno excluído com sucesso!";
-            }
-        }
+        boolean removido = alunos.removeIf(
+                aluno -> aluno.getId() == id
+        );
 
         return "Aluno não encontrado.";
     }
