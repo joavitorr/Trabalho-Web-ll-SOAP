@@ -9,6 +9,8 @@ public class CursoController {
 
     private static final List<Curso> cursos = new ArrayList<>();
 
+    private final AlunoController alunoController = new AlunoController();
+
     public String cadastrarCurso(Curso curso) {
         if (curso == null) {
             return "Curso inválido";
@@ -56,16 +58,19 @@ public class CursoController {
 
     public String excluirCurso(int id) {
 
-        for (Curso curso : cursos) {
+        Curso curso = consultarCurso(id);
 
-            if (curso.getId() == id) {
-                cursos.remove(curso);
-
-                return "Curso excluido com sucesso";
-            }
+        if (curso == null) {
+            return "Curso não encontrado.";
         }
 
-        return "Curso não encontrado.";
+        if (!curso.getAlunosIds().isEmpty()) {
+            return "Não é possível excluir com alunos matrículas";
+        }
+
+        cursos.remove(curso);
+
+        return "Curso excluído com sucesso.";
     }
     public List<Curso> listarCursos() {
         return new ArrayList<>(cursos);
