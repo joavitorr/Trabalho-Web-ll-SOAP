@@ -1,0 +1,65 @@
+package br.com.projeto.model;
+
+public class Curso {
+
+    private  int id;
+    private String nome;
+    private int cargaHoraria;
+    private String descricao;
+
+    public Curso() {
+
+    }
+    public Curso(int id, String nome, int cargaHoraria, String descricao) {
+        this.id = id;
+        this.nome = nome;
+        this.cargaHoraria = cargaHoraria;
+        this.descricao = descricao;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("O ID deve ser maior que zero e não pode ser nulo");
+        };
+
+        this.id = id;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        if (nome.equals(null) || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("O nome não pode estar vazio");
+        }
+
+        this.nome = nome;
+    }
+
+    public int getCargaHoraria() {
+        return cargaHoraria;
+    }
+
+    public void setCargaHoraria(int cargaHoraria) {
+        if(cargaHoraria <= 0) {
+            throw new IllegalArgumentException("Carga horário não pode ser inferior a 0");
+        }
+        this.cargaHoraria = cargaHoraria;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public void setDescricao(String descricao) {
+        if (descricao.equals(null)) {
+            throw new IllegalArgumentException("A Descrição do curso não pode ficar vazia");
+        }
+        this.descricao = descricao;
+    }
+}

@@ -1,0 +1,61 @@
+package br.com.projeto.controller;
+
+import br.com.projeto.model.Curso;
+
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class CursoController {
+
+    private static final List<Curso> cursos = new ArrayList<>();
+
+    public String cadastrarCurso(Curso curso) {
+        if (cursos == null) {
+            return "Curso inválido";
+        }
+
+        for (Curso existente : cursos) {
+            if (existente.getId() == curso.getId()) {
+                return "Já existe um curso com esse ID";
+            }
+        }
+
+        cursos.add(curso);
+
+        return "Aluno cadastrado com sucesso!";
+    }
+
+    public Curso consultarCurso(int id) {
+
+        for (Curso curso : cursos) {
+            if (curso.getId() == id) {
+                return curso;
+            }
+        }
+
+        return null;
+    }
+
+    public String atualizarCurso(Curso curso) {
+
+        if (curso == null) {
+        return "Curso inválido";
+        }
+
+        for (int i = 0; i < cursos.size(); i++) {
+            if (cursos.get(i).getId() == curso.getId()) {
+
+                cursos.set(i, curso);
+
+                return "Curso atualizado com sucesso";
+            }
+        }
+
+        return "Curso não encontrado";
+    }
+
+    public List<Curso> listarCursos() {
+        return new ArrayList<>(cursos);
+    }
+}

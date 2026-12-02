@@ -37,7 +37,7 @@ public class Aluno {
     }
 
     public void setNome(String nome) {
-        if (nome == null || nome.trim().isEmpty()) {
+        if (nome.equals(null) || nome.trim().isEmpty()) {
             throw new IllegalArgumentException(
                     "O nome não pode estar vazio."
             );
