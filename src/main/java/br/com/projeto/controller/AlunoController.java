@@ -1,6 +1,8 @@
 package br.com.projeto.controller;
 
 import br.com.projeto.model.Aluno;
+import br.com.projeto.model.Curso;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -8,6 +10,9 @@ import java.util.List;
 public class AlunoController {
 
     private static final List<Aluno> alunos = new ArrayList<>();
+
+    private final CursoController cursoController = new CursoController();
+
 
     public String cadastrarAluno(Aluno alunosCadastrado) {
 
@@ -59,14 +64,75 @@ public class AlunoController {
 
     public String excluirAluno(int id) {
 
-        boolean removido = alunos.removeIf(
-                aluno -> aluno.getId() == id
-        );
+        Aluno aluno = consultarAluno(id);
 
-        return "Aluno não encontrado.";
+        if (aluno == null) {
+            return "Aluno não encontrado.";
+        }
+
+        for (Integer cursoId : aluno.getCursosIds()) {
+
+            Curso curso = cursoController.consultarCurso(cursoId);
+
+            if (curso != null) {
+                curso.removerAluno(id);
+            }
+        }
+
+        alunos.remove(aluno);
+
+        return "Aluno excluído com sucesso!";
     }
 
     public List<Aluno> listarAlunos() {
         return new ArrayList<>(alunos);
+    }
+
+    public String matricularAluno(int alunoId, int cursoId) {
+
+        Aluno aluno = consultarAluno(alunoId);
+
+        if (aluno == null) {
+            return "Aluno não encontrado.";
+        }
+
+        Curso curso = cursoController.consultarCurso(cursoId);
+
+        if (curso == null) {
+            return "Curso não encontrado.";
+        }
+
+        if (aluno.getCursosIds().contains(cursoId)) {
+            return "Aluno já está matriculado neste curso.";
+        }
+
+        aluno.adicionarCurso(cursoId);
+        curso.adicionarAluno(alunoId);
+
+        return "Aluno matriculado com sucesso!";
+
+    }
+
+    public String cancelarMatricula(int alunoId, int cursoId) {
+
+        Aluno aluno = consultarAluno(alunoId);
+        Curso curso = cursoController.consultarCurso(cursoId);
+
+        if (curso == null) {
+            return "Curso não encontrado.";
+        }
+
+        if (aluno == null) {
+            return "Aluno não encontrado";
+        }
+
+        if (!aluno.getCursosIds().contains(cursoId)) {
+            return "Aluno não está matriculado nesse curso";
+        }
+
+        aluno.removerCurso(cursoId);
+        curso.removerAluno(alunoId);
+
+        return "Matrícula cancelada com sucesso";
     }
 }
