@@ -55,6 +55,17 @@ public class CursoController {
         return "Curso não encontrado";
     }
 
+    public String excluirCurso(int id) {
+        for (Curso curso : cursos) {
+            if (curso.getId() == id) {
+                cursos.remove(curso);
+
+                return "Curso excluido com sucesso";
+            }
+        }
+
+        return "Curso não encontrado.";
+    }
     public List<Curso> listarCursos() {
         return new ArrayList<>(cursos);
     }
