@@ -68,8 +68,7 @@ public class AlunoController {
         return "Aluno atualizado com sucesso!";
     }
 
-    public String excluirAluno(int id, List<Curso> cursos) {
-
+    public String excluirAluno(int id) {
         Aluno aluno = consultarAluno(id);
 
         if (aluno == null) {
@@ -82,7 +81,6 @@ public class AlunoController {
 
 
         alunos.remove(aluno);
-
         return "Aluno excluído com sucesso!";
     }
 
@@ -105,6 +103,9 @@ public class AlunoController {
             return "Curso não encontrado.";
         }
 
+        if (aluno.estaMatriculado(curso)) {
+            return "Aluno já está matriculado neste curso.";
+        }
 
         aluno.adicionarCurso(curso);
 
@@ -124,12 +125,11 @@ public class AlunoController {
             return "Aluno não encontrado";
         }
 
-        if (!aluno.getCursosIds().contains(curso.getId())) {
+        if (!aluno.estaMatriculado(curso)) {
             return "Aluno não está matriculado nesse curso";
         }
 
-        aluno.removerCurso(curso.getId());
-        curso.removerAluno(alunoId);
+        aluno.removerCurso(curso);
 
         return "Matrícula cancelada com sucesso";
     }

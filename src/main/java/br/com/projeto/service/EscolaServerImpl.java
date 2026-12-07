@@ -18,7 +18,7 @@ public class EscolaServerImpl implements EscolaServer {
         return controller.cadastrarCurso(curso);
     }
 
-    public Curso consultarCursos(int id) {
+    public Curso consultarCurso(int id) {
         return controller.consultarCurso(id);
     }
 
@@ -63,6 +63,6 @@ public class EscolaServerImpl implements EscolaServer {
     }
 
     public List<Aluno> listarAlunosDoCurso(int cursoId) {
-        return cursoController.listarAlunosDoCurso(cursoId);
+        return controller.listarAlunosDoCurso(cursoId);
     }
 }

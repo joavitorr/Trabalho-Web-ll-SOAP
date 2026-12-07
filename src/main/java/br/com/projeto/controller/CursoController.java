@@ -1,5 +1,6 @@
 package br.com.projeto.controller;
 
+import br.com.projeto.model.Aluno;
 import br.com.projeto.model.Curso;
 
 import java.util.ArrayList;
@@ -9,18 +10,21 @@ public class CursoController {
 
     private static final List<Curso> cursos = new ArrayList<>();
 
-    private final AlunoController alunoController = new AlunoController();
-
-    public String cadastrarCurso(Curso curso) {
-        if (curso == null) {
+    public String cadastrarCurso(Curso cursoCriado) {
+        if (cursoCriado == null) {
             return "Curso inválido";
         }
 
-        for (Curso existente : cursos) {
-            if (existente.getId() == curso.getId()) {
-                return "Já existe um curso com esse ID";
-            }
+        if (consultarCurso(cursoCriado.getId()) != null) {
+            return "Já existe um curso com esse ID";
         }
+
+        Curso curso = new Curso(
+                cursoCriado.getId(),
+                cursoCriado.getNome(),
+                cursoCriado.getCargaHoraria(),
+                cursoCriado.getDescricao()
+        );
 
         cursos.add(curso);
 
@@ -44,14 +48,15 @@ public class CursoController {
         return "Curso inválido";
         }
 
-        for (int i = 0; i < cursos.size(); i++) {
-            if (cursos.get(i).getId() == curso.getId()) {
+        Curso existente = consultarCurso(curso.getId());
 
-                cursos.set(i, curso);
-
-                return "Curso atualizado com sucesso";
-            }
+        if (existente == null) {
+            return "Curso não encontrado";
         }
+
+        existente.setNome(curso.getNome());
+        existente.setCargaHoraria(curso.getCargaHoraria());
+        existente.setDescricao(curso.getDescricao());
 
         return "Curso não encontrado";
     }
@@ -64,8 +69,8 @@ public class CursoController {
             return "Curso não encontrado.";
         }
 
-        if (!curso.getAlunosIds().isEmpty()) {
-            return "Não é possível excluir com alunos matrículas";
+        if (curso.possuiAlunos()) {
+            return "Não é possível excluir um curso com alunos matriculados";
         }
 
         cursos.remove(curso);
@@ -74,5 +79,17 @@ public class CursoController {
     }
     public List<Curso> listarCursos() {
         return new ArrayList<>(cursos);
+    }
+
+    public List<Aluno> listarAlunosDoCurso(int cursoId) {
+
+        Curso curso = consultarCurso(cursoId);
+
+        if (curso == null) {
+            throw new IllegalArgumentException("Curso não encontrado.");
+        }
+
+        return new ArrayList<>(curso.getAlunos());
+
     }
 }

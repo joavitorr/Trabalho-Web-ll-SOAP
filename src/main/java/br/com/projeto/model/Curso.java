@@ -14,6 +14,7 @@ public class Curso {
     public Curso() {
 
     }
+
     public Curso(int id, String nome, int cargaHoraria, String descricao) {
         setId(id);
         setNome(nome);
@@ -76,12 +77,23 @@ public class Curso {
     }
 
     public void adicionarAluno(Aluno aluno) {
-        if (aluno != null && !alunos.contains(aluno)) {
+        if (aluno == null) {
+            throw new IllegalArgumentException("O aluno não pode ser nulo");
+        }
+
+        if (!alunos.contains(aluno)) {
             alunos.add(aluno);
+            aluno.adicionarCurso(this); // mantém os dois lados do relacionamento
         }
     }
 
     public void removerAluno(Aluno aluno) {
-        alunos.remove(aluno);
+        if (alunos.remove(aluno)) {
+            aluno.removerCurso(this);
+        }
+    }
+
+    public boolean possuiAlunos() {
+        return !alunos.isEmpty();
     }
 }

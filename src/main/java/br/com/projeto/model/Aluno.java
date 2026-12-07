@@ -89,14 +89,27 @@ public class Aluno {
     }
 
     public void adicionarCurso(Curso curso) {
-        if (curso != null && !cursos.contains(curso)) {
+        if (curso == null) {
+            throw new IllegalArgumentException("O curso não pode ser nulo.");
+        }
+
+        if (!cursos.contains(curso)) {
             cursos.add(curso);
+            curso.adicionarAluno(this);
         }
     }
 
     public void removerCurso(Curso curso) {
-        cursos.remove(curso);
+        if (cursos.remove(curso)) {
+            curso.removerAluno(this);
+        }
     }
+
+    public boolean estaMatriculado(Curso curso) {
+        return cursos.contains(curso);
+    }
+
+
 }
 
 
