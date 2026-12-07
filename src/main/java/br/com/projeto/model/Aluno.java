@@ -10,7 +10,6 @@ public class Aluno {
     private String email;
     private int idade;
 
-    private List<Integer> cursosIds = new ArrayList<>();
 
     public Aluno() {
     }
@@ -83,22 +82,20 @@ public class Aluno {
 
     // Relacionamento
 
-    public List<Integer> getCursosIds() {
-        return new ArrayList<>(cursosIds);
+    private List<Curso> cursos = new ArrayList<>();
+
+    public List<Curso> getCursos() {
+        return cursos;
     }
 
-    public void adicionarCurso(int cursoId) {
-        if (cursoId <= 0) {
-            throw new IllegalArgumentException("ID do curso inválido.");
-        }
-
-        if (!cursosIds.contains(cursoId)) {
-            cursosIds.add(cursoId);
+    public void adicionarCurso(Curso curso) {
+        if (curso != null && !cursos.contains(curso)) {
+            cursos.add(curso);
         }
     }
 
-    public void removerCurso(int cursoId) {
-        cursosIds.remove(Integer.valueOf(cursoId));
+    public void removerCurso(Curso curso) {
+        cursos.remove(curso);
     }
 }
 

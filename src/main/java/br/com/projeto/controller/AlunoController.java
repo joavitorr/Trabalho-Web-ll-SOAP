@@ -3,7 +3,6 @@ package br.com.projeto.controller;
 import br.com.projeto.model.Aluno;
 import br.com.projeto.model.Curso;
 
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,7 +11,6 @@ public class AlunoController {
     private static final List<Aluno> alunos = new ArrayList<>();
 
     private final CursoController cursoController = new CursoController();
-
 
     public String cadastrarAluno(Aluno alunosCadastrado) {
 
@@ -26,6 +24,13 @@ public class AlunoController {
                 return "Já existe um aluno com esse ID.";
             }
         }
+
+        Aluno aluno = new Aluno(
+                alunosCadastrado.getId(),
+                alunosCadastrado.getNome(),
+                alunosCadastrado.getEmail(),
+                alunosCadastrado.getIdade()
+        );
 
         alunos.add(alunosCadastrado);
 
@@ -49,20 +54,21 @@ public class AlunoController {
             return "Aluno inválido.";
         }
 
-        for (int i = 0; i < alunos.size(); i++) {
+        Aluno existente = consultarAluno(alunoAtualizado.getId());
 
-            if (alunos.get(i).getId() == alunoAtualizado.getId()) {
 
-                alunos.set(i, alunoAtualizado);
-
-                return "Aluno atualizado com sucesso!";
-            }
+        if (existente == null) {
+            return "Aluno não encontrado";
         }
 
-        return "Aluno não encontrado.";
+        existente.setNome(alunoAtualizado.getNome());
+        existente.setEmail(alunoAtualizado.getEmail());
+        existente.setIdade(alunoAtualizado.getIdade());
+
+        return "Aluno atualizado com sucesso!";
     }
 
-    public String excluirAluno(int id) {
+    public String excluirAluno(int id, List<Curso> cursos) {
 
         Aluno aluno = consultarAluno(id);
 
@@ -70,14 +76,10 @@ public class AlunoController {
             return "Aluno não encontrado.";
         }
 
-        for (Integer cursoId : aluno.getCursosIds()) {
-
-            Curso curso = cursoController.consultarCurso(cursoId);
-
-            if (curso != null) {
-                curso.removerAluno(id);
-            }
+        for (Curso curso : new ArrayList<>(aluno.getCursos())) {
+            aluno.removerCurso(curso);
         }
+
 
         alunos.remove(aluno);
 
@@ -98,19 +100,15 @@ public class AlunoController {
 
         Curso curso = cursoController.consultarCurso(cursoId);
 
+
         if (curso == null) {
             return "Curso não encontrado.";
         }
 
-        if (aluno.getCursosIds().contains(cursoId)) {
-            return "Aluno já está matriculado neste curso.";
-        }
 
-        aluno.adicionarCurso(cursoId);
-        curso.adicionarAluno(alunoId);
+        aluno.adicionarCurso(curso);
 
         return "Aluno matriculado com sucesso!";
-
     }
 
     public String cancelarMatricula(int alunoId, int cursoId) {
@@ -126,11 +124,11 @@ public class AlunoController {
             return "Aluno não encontrado";
         }
 
-        if (!aluno.getCursosIds().contains(cursoId)) {
+        if (!aluno.getCursosIds().contains(curso.getId())) {
             return "Aluno não está matriculado nesse curso";
         }
 
-        aluno.removerCurso(cursoId);
+        aluno.removerCurso(curso.getId());
         curso.removerAluno(alunoId);
 
         return "Matrícula cancelada com sucesso";

@@ -1,7 +1,7 @@
 package br.com.projeto.client;
 
 import br.com.projeto.model.Aluno;
-import br.com.projeto.service.AlunoServer;
+import br.com.projeto.service.EscolaServer;
 import jakarta.xml.ws.Service;
 
 import javax.xml.namespace.QName;
@@ -19,7 +19,7 @@ public class AlunoClient {
 
             Service service = Service.create(url, qname);
 
-            AlunoServer cliente = service.getPort(AlunoServer.class);
+            EscolaServer cliente = service.getPort(EscolaServer.class);
 
             System.out.println("Conectado ao Web Service!");
 
@@ -56,8 +56,14 @@ public class AlunoClient {
 
             System.out.println(cliente.atualizarAluno(aluno));
 
-            System.out.println("\nEXCLUINDO ALUNO:");
-            System.out.println(cliente.excluirAluno(1));
+            System.out.println("\nREALIZANDO MATRÍCULA:");
+            System.out.println(cliente.matricularAluno(1, 10));
+
+            System.out.println("\nTENTANDO CANCELAR MATRÍCULA:");
+            System.out.println(cliente.cancelarMatricula(1, 10));
+
+
+
         } catch (Exception e) {
 
             System.out.println(

@@ -10,7 +10,6 @@ public class Curso {
     private int cargaHoraria;
     private String descricao;
 
-    private List<Integer> alunosIds = new ArrayList<>();
 
     public Curso() {
 
@@ -70,22 +69,19 @@ public class Curso {
 
     // Relacionamentos
 
-    public List<Integer> getAlunosIds() {
-        return  new ArrayList<>(alunosIds);
+    private List<Aluno> alunos = new ArrayList<>();
+
+    public List<Aluno> getAlunos() {
+        return alunos;
     }
 
-    public void adicionarAluno(int alunoId) {
-        if (alunoId <= 0) {
-            throw new IllegalArgumentException("ID do curso inválido");
+    public void adicionarAluno(Aluno aluno) {
+        if (aluno != null && !alunos.contains(aluno)) {
+            alunos.add(aluno);
         }
-
-        if (!alunosIds.contains(alunoId)) {
-            alunosIds.add(alunoId);
-        }
-
     }
 
-    public void removerAluno(int alunoId) {
-        alunosIds.remove(Integer.valueOf(alunoId));
+    public void removerAluno(Aluno aluno) {
+        alunos.remove(aluno);
     }
 }
